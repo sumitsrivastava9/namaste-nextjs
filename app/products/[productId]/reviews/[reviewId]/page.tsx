@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 export default async function ProductReviewDetail({
   params,
@@ -6,6 +7,10 @@ export default async function ProductReviewDetail({
   params: Promise<{ productId: string; reviewId: string }>;
 }) {
   const { productId, reviewId } = await params;
+  const reviewNum = Number.parseInt(reviewId, 10);
+  if (Number.isNaN(reviewNum) || reviewNum > 1000) {
+    notFound();
+  }
 
   return (
     <main className="flex min-h-[50vh] flex-col items-center justify-center gap-4 p-6">
